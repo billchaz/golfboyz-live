@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "Charles Schwab Challenge",
+    "tour": "pga",
+    "dates": "20260528",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Scott",
+      "players": [
+        "Justin Thomas",
+        "Alex Smalley",
+        "Tony Finau",
+        "Brian Harman"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Russell Henley",
+        "Keegan Bradley",
+        "Harry Hall",
+        "J.T. Poston"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Hideki Matsuyama",
+        "Sungjae Im",
+        "Gary Woodland",
+        "Stephan Jaeger"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Rickie Fowler",
+        "Keith Mitchell",
+        "Ryo Hisatsune",
+        "Michael Thorbjornsen"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Robert MacIntyre",
+        "J.J. Spaun",
+        "Max Greyserman",
+        "Sudarshan Yellamaraju"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Ben Griffin",
+        "Akshay Bhatia",
+        "Pierceson Coody",
+        "Sahith Theegala"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

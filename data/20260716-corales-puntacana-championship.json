@@ -1,0 +1,73 @@
+{
+  "tournament": {
+    "name": "Corales Puntacana Championship",
+    "tour": "pga",
+    "dates": "20260716",
+    "eventId": "401811958",
+    "eventName": "Corales Puntacana Championship",
+    "refreshMinutes": 5,
+    "timezone": "America/Santo_Domingo"
+  },
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  },
+  "participants": [
+    {
+      "name": "Scott",
+      "players": [
+        "Stephan Jaeger",
+        "Austin Eckroat",
+        "Garrick Higgo",
+        "Aaron Wise"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Taylor Pendrith",
+        "Max McGreevy",
+        "Ben James",
+        "Kevin Roy"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Blades Brown",
+        "Chan Kim",
+        "Jacob Skov Olesen",
+        "Takumi Kanaya"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Christiaan Bezuidenhout",
+        "Taylor Moore",
+        "Séamus Power",
+        "Thomas Rosenmueller"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Rico Hoey",
+        "Joel Dahmen",
+        "Kevin Yu",
+        "Kristoffer Ventura"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Mackenzie Hughes",
+        "Beau Hossler",
+        "Zecheng Dou",
+        "Zach Bauchou"
+      ]
+    }
+  ]
+}

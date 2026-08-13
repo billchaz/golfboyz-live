@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "Zurich Classic of New Orleans",
+    "tour": "pga",
+    "dates": "20260423",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Greg",
+      "players": [
+        "Fitzpatrick/Fitzpatrick",
+        "Thompson/Eckroat",
+        "Brennan/Keefer",
+        "Mitchell/Snedeker"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Koepka/Lowry",
+        "Yu/Kim",
+        "Neergaard-Petersen/Olesen",
+        "Van Rooyen/Bezuidenhout"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Griffin/Novak",
+        "Wallace/Penge",
+        "Finau/Greyserman",
+        "Putnam/Smotherman"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Vilips/Thorbjornsen",
+        "Pendrith/Hughes",
+        "Mccarty/Meissner",
+        "Lipsky/Hoey"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Gerard/Yellamaraju",
+        "Li/Smith",
+        "Mcgreevy/Roy",
+        "Reitan/Ventura"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Rai/Theegala",
+        "Clark/Moore",
+        "Stevens/Bauchou",
+        "Smalley/Springer"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

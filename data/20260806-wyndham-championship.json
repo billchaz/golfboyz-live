@@ -1,0 +1,73 @@
+{
+  "tournament": {
+    "name": "Wyndham Championship",
+    "tour": "pga",
+    "dates": "20260806",
+    "eventId": "401811961",
+    "eventName": "Wyndham Championship",
+    "timezone": "America/New_York",
+    "refreshMinutes": 5
+  },
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  },
+  "participants": [
+    {
+      "name": "Greg",
+      "players": [
+        "Jackson Koivun",
+        "Maverick McNealy",
+        "Keith Mitchell",
+        "Bud Cauley"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Justin Thomas",
+        "Brooks Koepka",
+        "Sungjae Im",
+        "Jordan Spieth"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Aaron Rai",
+        "Alex Fitzpatrick",
+        "Ryo Hisatsune",
+        "Eric Cole"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Hideki Matsuyama",
+        "Tom Kim",
+        "Harris English",
+        "Davis Thompson"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Ryan Gerard",
+        "Ben Griffin",
+        "Doug Ghim",
+        "Alex Noren"
+      ]
+    },
+    {
+      "name": "David",
+      "players": [
+        "Keegan Bradley",
+        "Mac Meissner",
+        "Blades Brown",
+        "Matt Wallace"
+      ]
+    }
+  ]
+}

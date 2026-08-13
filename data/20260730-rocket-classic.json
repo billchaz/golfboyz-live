@@ -1,0 +1,73 @@
+{
+  "tournament": {
+    "name": "Rocket Classic",
+    "tour": "pga",
+    "dates": "20260730",
+    "eventId": "401811960",
+    "eventName": "Rocket Classic",
+    "timezone": "America/New_York",
+    "refreshMinutes": 5
+  },
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  },
+  "participants": [
+    {
+      "name": "Doug",
+      "players": [
+        "Jackson Koivun",
+        "Nicolai Højgaard",
+        "Akshay Bhatia",
+        "Michael Brennan"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Chris Gotterup",
+        "Hideki Matsuyama",
+        "Rickie Fowler",
+        "Jordan Spieth"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Xander Schauffele",
+        "Jake Knapp",
+        "Michael Thorbjornsen",
+        "Harris English"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Si Woo Kim",
+        "J.J. Spaun",
+        "Ryo Hisatsune",
+        "Marco Penge"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Wyndham Clark",
+        "Ben Griffin",
+        "Keegan Bradley",
+        "Davis Thompson"
+      ]
+    },
+    {
+      "name": "David",
+      "players": [
+        "Russell Henley",
+        "Patrick Cantlay",
+        "Ryan Gerard",
+        "Jacob Bridgeman"
+      ]
+    }
+  ]
+}

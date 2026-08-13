@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "RBC Canadian Open",
+    "tour": "pga",
+    "dates": "20260611",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Phil",
+      "players": [
+        "Tommy Fleetwood",
+        "Alex Noren",
+        "Jacob Bridgeman",
+        "Mac Meissner"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Matt Fitzpatrick",
+        "Shane Lowry",
+        "Nicolai Højgaard",
+        "Ryan Fox"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Sam Burns",
+        "Alex Fitzpatrick",
+        "Aaron Rai",
+        "Eric Cole"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Wyndham Clark",
+        "Kristoffer Reitan",
+        "Nick Taylor",
+        "Robert MacIntyre"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Justin Rose",
+        "Viktor Hovland",
+        "Michael Thorbjornsen",
+        "Sahith Theegala"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Collin Morikawa",
+        "Brooks Koepka",
+        "Keith Mitchell",
+        "Corey Conners"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

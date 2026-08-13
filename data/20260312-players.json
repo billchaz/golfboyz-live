@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "THE PLAYERS Championship",
+    "tour": "pga",
+    "dates": "20260312",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Phil",
+      "players": [
+        "Si Woo Kim",
+        "Chris Gotterup",
+        "Akshay Bhatia",
+        "Harris English"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Ludvig Åberg",
+        "Rickie Fowler",
+        "Shane Lowry",
+        "Kurt Kitayama"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Collin Morikawa",
+        "Hideki Matsuyama",
+        "Matt Fitzpatrick",
+        "Maverick McNealy"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Tommy Fleetwood",
+        "Xander Schauffele",
+        "Jake Knapp",
+        "Robert MacIntyre"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Cameron Young",
+        "Viktor Hovland",
+        "Daniel Berger",
+        "Brooks Koepka"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Russell Henley",
+        "Min Woo Lee",
+        "Sepp Straka",
+        "Jacob Bridgeman"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

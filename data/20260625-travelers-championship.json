@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "Travelers Championship",
+    "tour": "pga",
+    "dates": "20260625",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Dave",
+      "players": [
+        "Tommy Fleetwood",
+        "Patrick Cantlay",
+        "Russell Henley",
+        "Maverick McNealy"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Xander Schauffele",
+        "Justin Rose",
+        "Viktor Hovland",
+        "Jordan Spieth"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Ludvig Åberg",
+        "Si Woo Kim",
+        "Kurt Kitayama",
+        "Min Woo Lee"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Cameron Young",
+        "Sam Burns",
+        "Aaron Rai",
+        "Brian Harman"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Matt Fitzpatrick",
+        "Justin Thomas",
+        "Chris Gotterup",
+        "Keegan Bradley"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Wyndham Clark",
+        "Collin Morikawa",
+        "Ben Griffin",
+        "J.J. Spaun"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

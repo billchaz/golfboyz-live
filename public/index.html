@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GolfBoyz Live</title>
+    <style>
+      :root { color-scheme: light; --ink:#182018; --muted:#5d675e; --line:#d8ddd6; --soft:#f5f7f3; --green:#0f6b42; --gold:#aa7a13; --bad:#a43f35; --good:#0b6b45; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: #fbfcfa; }
+      header { border-bottom: 1px solid var(--line); background: white; position: sticky; top: 0; z-index: 10; }
+      .bar { max-width: 1180px; margin: 0 auto; padding: 14px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+      h1 { font-size: 22px; margin: 0; letter-spacing: 0; }
+      .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      select, button { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); }
+      button { cursor: pointer; }
+      main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 32px; }
+      .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+      .summary { display: grid; grid-template-columns: repeat(6, minmax(120px, 1fr)); gap: 8px; margin: 16px 0; }
+      .team { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 96px; }
+      .rank { color: var(--muted); font-size: 12px; }
+      .team h2 { font-size: 17px; margin: 2px 0 8px; }
+      .big { font-size: 24px; font-weight: 750; }
+      .money.pos, .score.neg { color: var(--good); }
+      .money.neg, .score.pos { color: var(--bad); }
+      .smallgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; color: var(--muted); font-size: 12px; margin-top: 6px; }
+      .section { margin-top: 22px; }
+      .section h2 { margin: 0 0 10px; font-size: 18px; }
+      table { border-collapse: collapse; width: 100%; background: white; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      th, td { border-bottom: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; }
+      th { background: var(--soft); color: #344037; font-size: 12px; text-transform: uppercase; font-weight: 700; }
+      tr:last-child td { border-bottom: 0; }
+      .player-team { color: var(--muted); font-size: 12px; }
+      .pill { display:inline-block; border-radius:999px; padding:2px 7px; font-size:12px; background:var(--soft); color:var(--muted); }
+      .pill.good { color: var(--good); background:#e9f7ef; }
+      .pill.bad { color: var(--bad); background:#faecea; }
+      .error { color: var(--bad); padding: 12px 0; }
+      .hide-mobile { display: table-cell; }
+      @media (max-width: 900px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { align-items:flex-start; flex-direction:column; } .hide-mobile { display:none; } th, td { padding: 7px 6px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div>
+          <h1>GolfBoyz Live</h1>
+          <div id="meta" class="meta">Loading...</div>
+        </div>
+        <div class="controls">
+          <select id="contestSelect" aria-label="Contest"></select>
+          <button id="refresh">Refresh</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="error" class="error"></div>
+      <section id="summary" class="summary"></section>
+      <section class="section">
+        <h2>Players</h2>
+        <div id="players"></div>
+      </section>
+      <section class="section">
+        <h2>Aggregate</h2>
+        <div id="aggregate"></div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

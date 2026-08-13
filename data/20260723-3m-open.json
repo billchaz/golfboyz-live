@@ -1,0 +1,73 @@
+{
+  "tournament": {
+    "name": "3M Open",
+    "tour": "pga",
+    "dates": "20260723",
+    "eventId": "401811959",
+    "eventName": "3M Open",
+    "timezone": "America/Chicago",
+    "refreshMinutes": 5
+  },
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  },
+  "participants": [
+    {
+      "name": "Dave",
+      "players": [
+        "Maverick McNealy",
+        "Corey Conners",
+        "Casey Jarvis",
+        "Christiaan Bezuidenhout"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Kurt Kitayama",
+        "Jackson Suber",
+        "Doug Ghim",
+        "Rasmus Neergaard-Petersen"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Hideki Matsuyama",
+        "Pierceson Coody",
+        "Jordan Smith",
+        "Sam Stevens"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Tom Kim",
+        "Max Homa",
+        "Ben James",
+        "Tony Finau"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Jake Knapp",
+        "Sungjae Im",
+        "Gary Woodland",
+        "Mac Meissner"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Keith Mitchell",
+        "Jackson Koivun",
+        "Johnny Keefer",
+        "Brian Harman"
+      ]
+    }
+  ]
+}

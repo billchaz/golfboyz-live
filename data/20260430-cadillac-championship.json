@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "Cadillac Championship",
+    "tour": "pga",
+    "dates": "20260430",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Dave",
+      "players": [
+        "Collin Morikawa",
+        "Justin Rose",
+        "Akshay Bhatia",
+        "Sahith Theegala"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Tommy Fleetwood",
+        "Maverick McNealy",
+        "Nicolai Højgaard",
+        "Sepp Straka"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Chris Gotterup",
+        "Sam Burns",
+        "Adam Scott",
+        "Shane Lowry"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Si Woo Kim",
+        "Hideki Matsuyama",
+        "Kurt Kitayama",
+        "Rickie Fowler"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Jason Day",
+        "Russell Henley",
+        "Jacob Bridgeman",
+        "Harris English"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Min Woo Lee",
+        "Viktor Hovland",
+        "Jordan Spieth",
+        "Michael Thorbjornsen"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

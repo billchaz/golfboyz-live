@@ -1,0 +1,71 @@
+{
+  "tournament": {
+    "name": "The Open",
+    "tour": "pga",
+    "dates": "20260716",
+    "refreshMinutes": 5,
+    "timezone": "Europe/London"
+  },
+  "participants": [
+    {
+      "name": "Greg",
+      "players": [
+        "Tommy Fleetwood",
+        "Tyrrell Hatton",
+        "Shane Lowry",
+        "Jordan Spieth"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Jon Rahm",
+        "Cameron Young",
+        "Ludvig Åberg",
+        "Aaron Rai"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Matt Fitzpatrick",
+        "Robert MacIntyre",
+        "Russell Henley",
+        "Min Woo Lee"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Xander Schauffele",
+        "Justin Rose",
+        "Tom Kim",
+        "Bryson DeChambeau"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Chris Gotterup",
+        "Wyndham Clark",
+        "Sam Burns",
+        "Patrick Cantlay"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Collin Morikawa",
+        "Viktor Hovland",
+        "Si Woo Kim",
+        "Patrick Reed"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

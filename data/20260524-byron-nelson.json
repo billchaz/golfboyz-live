@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "THE CJ CUP Byron Nelson",
+    "tour": "pga",
+    "dates": "20260524",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Scott",
+      "players": [
+        "Pierceson Coody",
+        "Rasmus Højgaard",
+        "Blades Brown",
+        "Adrien Dumont de Chassart"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Keith Mitchell",
+        "Sungjae Im",
+        "Christiaan Bezuidenhout",
+        "Zecheng Dou"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Davis Thompson",
+        "Tom Kim",
+        "Stephan Jaeger",
+        "Austin Eckroat"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Michael Thorbjornsen",
+        "Taylor Pendrith",
+        "Haotong Li",
+        "Tony Finau"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Ryo Hisatsune",
+        "Wyndham Clark",
+        "Michael Brennan",
+        "Rico Hoey"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Eric Cole",
+        "Max Greyserman",
+        "Mac Meissner",
+        "Matti Schmid"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

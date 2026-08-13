@@ -1,0 +1,70 @@
+{
+  "tournament": {
+    "name": "Arnold Palmer Invitational",
+    "tour": "pga",
+    "refreshMinutes": 5,
+    "dates": "20260305"
+  },
+  "participants": [
+    {
+      "name": "Greg",
+      "players": [
+        "Collin Morikawa",
+        "Cameron Young",
+        "Ben Griffin",
+        "Min Woo Lee"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Matt Fitzpatrick",
+        "Harris English",
+        "Chris Gotterup",
+        "Akshay Bhatia"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Si Woo Kim",
+        "Jake Knapp",
+        "Viktor Hovland",
+        "Nicolai Højgaard"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Tommy Fleetwood",
+        "Justin Rose",
+        "Shane Lowry",
+        "Sepp Straka"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Hideki Matsuyama",
+        "Russell Henley",
+        "Patrick Cantlay",
+        "Robert MacIntyre"
+      ]
+    },
+    {
+      "name": "Doug",
+      "players": [
+        "Xander Schauffele",
+        "Ludvig Åberg",
+        "Rickie Fowler",
+        "Kurt Kitayama"
+      ]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}

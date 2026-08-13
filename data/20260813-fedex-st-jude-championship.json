@@ -1,0 +1,74 @@
+{
+  "tournament": {
+    "name": "FedEx St. Jude Championship",
+    "tour": "pga",
+    "dates": "20260813",
+    "eventId": "401811962",
+    "eventName": "FedEx St. Jude Championship",
+    "timezone": "America/Chicago",
+    "refreshMinutes": 5
+  },
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3",
+    "madeCutBonusEligible": false
+  },
+  "participants": [
+    {
+      "name": "Doug",
+      "players": [
+        "Xander Schauffele",
+        "Viktor Hovland",
+        "Patrick Cantlay",
+        "Aaron Rai"
+      ]
+    },
+    {
+      "name": "Dave",
+      "players": [
+        "Tommy Fleetwood",
+        "Si Woo Kim",
+        "Russell Henley",
+        "Rickie Fowler"
+      ]
+    },
+    {
+      "name": "Phil",
+      "players": [
+        "Cameron Young",
+        "Chris Gotterup",
+        "Tom Kim",
+        "Michael Thorbjornsen"
+      ]
+    },
+    {
+      "name": "Scott",
+      "players": [
+        "Sam Burns",
+        "Justin Thomas",
+        "Jackson Koivun",
+        "J.J. Spaun"
+      ]
+    },
+    {
+      "name": "Mark",
+      "players": [
+        "Matt Fitzpatrick",
+        "Hideki Matsuyama",
+        "Wyndham Clark",
+        "Ryan Gerard"
+      ]
+    },
+    {
+      "name": "Greg",
+      "players": [
+        "Ludvig Åberg",
+        "Collin Morikawa",
+        "Robert MacIntyre",
+        "Min Woo Lee"
+      ]
+    }
+  ]
+}

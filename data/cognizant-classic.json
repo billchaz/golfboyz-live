@@ -1,0 +1,39 @@
+{
+  "tournament": {
+    "name": "Cognizant Classic",
+    "tour": "pga",
+    "refreshMinutes": 5
+  },
+  "participants": [
+    {
+      "name": "Doug",
+      "players": ["Shane Lowry", "Will Zalatoris", "Haotong Li", "Johnny Keefer"]
+    },
+    {
+      "name": "Phil",
+      "players": ["Ryan Gerard", "Aaron Rai", "Max McGreevy", "Rico Hoey"]
+    },
+    {
+      "name": "Greg",
+      "players": ["Nicolai Højgaard", "Davis Thompson", "Daniel Berger", "Stephan Jaeger"]
+    },
+    {
+      "name": "Mark",
+      "players": ["Rasmus Højgaard", "Brooks Koepka", "Rasmus Neergaard-Petersen", "Thorbjørn Olesen"]
+    },
+    {
+      "name": "Scott",
+      "players": ["Michael Thorbjornsen", "Keith Mitchell", "Christiaan Bezuidenhout", "Alex Smalley"]
+    },
+    {
+      "name": "David",
+      "players": ["Tommy Fleetwood", "Justin Rose", "Shane Lowry", "Sepp Straka"]
+    }
+  ],
+  "rules": {
+    "playersPerParticipant": 4,
+    "countingScoresPerRound": 2,
+    "cutHandling": "option3",
+    "wdHandling": "option3"
+  }
+}
