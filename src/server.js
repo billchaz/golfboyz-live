@@ -104,13 +104,21 @@ function competitorName(competitor) {
     || '';
 }
 
-async function fetchJson(url) {
+async function fetchJson(url, { timeoutMs = 12000 } = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const res = await fetch(url, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (golf-dashboard; +local)',
       'Accept': 'application/json,text/plain,*/*',
     },
-  });
+    signal: controller.signal,
+  }).catch(err => {
+    if (err?.name === 'AbortError') {
+      throw new Error(`Fetch timed out after ${timeoutMs}ms for ${url}`);
+    }
+    throw err;
+  }).finally(() => clearTimeout(timeout));
   if (!res.ok) {
     const text = await res.text().catch(() => '');
     throw new Error(`Fetch failed ${res.status} for ${url}: ${text.slice(0, 200)}`);
@@ -272,18 +280,42 @@ async function listContestConfigs() {
   return configs;
 }
 
-app.get('/api/contests', async (_req, res) => {
+async function contestsHandler(_req, res) {
   try {
     const contests = await listContestConfigs();
     res.json({ contests, current: contests[0] || null });
   } catch (err) {
     res.status(500).json({ error: String(err?.message || err) });
   }
-});
+}
+
+app.get(['/api/contests', '/data/contests'], contestsHandler);
 
 function getActiveRound(competition) {
   const p = competition?.status?.period;
   return Number.isFinite(p) ? p : null;
+}
+
+function computeCutLine(competitors, activeRound) {
+  if (!Number.isFinite(activeRound) || activeRound < 2) return null;
+  const rows = (competitors || [])
+    .map(c => ({
+      name: competitorName(c),
+      order: Number(c?.order),
+      total: parseRoundRelativeToPar(c?.score),
+    }))
+    .filter(c => Number.isFinite(c.order) && Number.isFinite(c.total))
+    .sort((a, b) => a.order - b.order);
+
+  const target = rows[64];
+  if (!target) return null;
+  const playersAtOrBelow = rows.filter(c => c.total <= target.total).length;
+  return {
+    type: activeRound <= 2 ? 'projected' : 'actual',
+    line: target.total,
+    playersAtOrBelow,
+    basis: 'top 65 and ties',
+  };
 }
 
 function bestK(values, k) {
@@ -365,7 +397,7 @@ function computeDailyPayouts(participantsForDay) {
   });
 }
 
-app.get('/api/contest', async (req, res) => {
+async function contestHandler(req, res) {
   try {
     const dates = req.query.dates;
     const slug = req.query.slug;
@@ -379,6 +411,7 @@ app.get('/api/contest', async (req, res) => {
     const event = selectEvent(json, { eventId: cfg.tournament?.eventId, eventName: cfg.tournament?.eventName || cfg.tournament?.name });
     const competition = event?.competitions?.[0];
     const competitors = competition?.competitors || [];
+    const cutLine = computeCutLine(competitors, getActiveRound(competition));
 
     // Build quick lookup maps
     const byNormalizedFull = new Map();
@@ -643,6 +676,7 @@ app.get('/api/contest', async (req, res) => {
         name: event?.name,
         date: event?.date,
         activeRound,
+        cutLine,
       },
       contest: {
         slug,
@@ -672,7 +706,9 @@ app.get('/api/contest', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: String(err?.message || err) });
   }
-});
+}
+
+app.get(['/api/contest', '/data/contest'], contestHandler);
 
 app.listen(PORT, () => {
   console.log(`golf-dashboard running: http://localhost:${PORT}`);

@@ -1,4 +1,16 @@
-const state = { contests: [], current: null, timer: null };
+const LIFETIME_VALUE = '__lifetime__';
+
+const state = {
+  contests: [],
+  current: null,
+  timer: null,
+  sort: {
+    summary: { key: 'net', dir: 'desc' },
+    players: { key: 'round', dir: 'asc' },
+    aggregate: { key: 'net', dir: 'desc' },
+    lifetime: { key: 'net', dir: 'desc' },
+  },
+};
 
 const els = {
   select: document.getElementById('contestSelect'),
@@ -46,6 +58,48 @@ function cell(text, className = '') {
   return td;
 }
 
+function numeric(value, fallback = 999999) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function totalNet(team) {
+  return team.finalNet ?? team.totalNet ?? ((team.dailyNet || 0) + (team.madeCutBonusNet || 0));
+}
+
+function compareRows(a, b, key, dir, getters) {
+  const get = getters[key] || getters.name || (row => row[key]);
+  const av = get(a);
+  const bv = get(b);
+  let cmp;
+  if (typeof av === 'string' || typeof bv === 'string') {
+    cmp = String(av ?? '').localeCompare(String(bv ?? ''));
+  } else {
+    cmp = numeric(av, key === 'holesLeft' ? -1 : 999999) - numeric(bv, key === 'holesLeft' ? -1 : 999999);
+  }
+  return dir === 'desc' ? -cmp : cmp;
+}
+
+function setSort(scope, key) {
+  const current = state.sort[scope];
+  current.dir = current.key === key && current.dir === 'asc' ? 'desc' : 'asc';
+  current.key = key;
+}
+
+function sortButton(scope, key, label) {
+  const active = state.sort[scope].key === key ? state.sort[scope].dir : '';
+  return '<button type="button" data-sort-scope="' + scope + '" data-sort-key="' + key + '" data-active="' + active + '">' + label + '</button>';
+}
+
+function wireSort(container, scope, rerender) {
+  container.querySelectorAll('[data-sort-scope="' + scope + '"]').forEach(button => {
+    button.addEventListener('click', () => {
+      setSort(scope, button.dataset.sortKey);
+      rerender();
+    });
+  });
+}
+
 function statusPill(player) {
   if (player.inactive) return '<span class="pill bad">cut/wd</span>';
   const hl = player.holesLeft;
@@ -62,30 +116,53 @@ async function fetchJson(url) {
 }
 
 async function loadContests() {
-  const json = await fetchJson('/api/contests');
+  const json = await fetchJson('/data/contests');
   state.contests = json.contests || [];
   els.select.innerHTML = '';
+
+  const lifetime = document.createElement('option');
+  lifetime.value = LIFETIME_VALUE;
+  lifetime.textContent = 'Lifetime';
+  els.select.appendChild(lifetime);
+
   for (const contest of state.contests) {
     const option = document.createElement('option');
     option.value = contest.slug;
     option.textContent = contest.dates + ' - ' + contest.name;
     els.select.appendChild(option);
   }
+
   const params = new URLSearchParams(location.search);
   const wanted = params.get('slug');
-  state.current = state.contests.find(c => c.slug === wanted) || json.current || state.contests[0] || null;
+  if (wanted === LIFETIME_VALUE) {
+    state.current = { slug: LIFETIME_VALUE, name: 'Lifetime' };
+  } else {
+    state.current = state.contests.find(c => c.slug === wanted) || json.current || state.contests[0] || null;
+  }
   if (state.current) els.select.value = state.current.slug;
 }
 
+function renderCutLine(cutLine) {
+  if (!cutLine) return '';
+  const label = cutLine.type === 'projected' ? 'Projected cut' : 'Cut line';
+  return '<span class="cutline">' + label + ' ' + score(cutLine.line) + ' (' + cutLine.basis + ')</span>';
+}
+
 function renderSummary(contest) {
-  const rows = [...(contest.participants || [])].sort((a, b) => {
-    const an = (a.dailyNet || 0) + (a.madeCutBonusNet || 0);
-    const bn = (b.dailyNet || 0) + (b.madeCutBonusNet || 0);
-    return bn - an || (a.todayScore ?? 9999) - (b.todayScore ?? 9999) || String(a.name).localeCompare(String(b.name));
-  });
+  const sort = state.sort.summary;
+  const rows = [...(contest.participants || [])].sort((a, b) => compareRows(a, b, sort.key, sort.dir, {
+    name: row => row.name,
+    today: row => row.todayScore,
+    holesLeft: row => row.teamHolesLeft,
+    eagles: row => row.teamEagles,
+    hio: row => row.teamHolesInOne,
+    cut: row => row.madeCutBonusNet,
+    net: row => totalNet(row),
+  }) || String(a.name).localeCompare(String(b.name)));
+
   els.summary.innerHTML = '';
   rows.forEach((team, idx) => {
-    const net = (team.dailyNet || 0) + (team.madeCutBonusNet || 0);
+    const net = totalNet(team);
     const div = document.createElement('article');
     div.className = 'team';
     div.innerHTML = '<div class="rank">#' + (idx + 1) + '</div>' +
@@ -103,42 +180,80 @@ function renderSummary(contest) {
 }
 
 function renderPlayers(contest) {
-  const table = document.createElement('table');
-  table.innerHTML = '<thead><tr><th>Player</th><th>Team</th><th>Today</th><th>HL</th><th>E</th><th>HIO</th><th class="hide-mobile">Status</th></tr></thead>';
-  const body = document.createElement('tbody');
+  const rows = [];
   for (const team of contest.participants || []) {
-    const players = [...(team.players || [])].sort((a, b) => (a.round ?? 999) - (b.round ?? 999));
-    for (const player of players) {
-      const tr = document.createElement('tr');
-      const name = player.nameDisplay || player.name || player.wantedName || '--';
-      const nameCell = cell(name);
-      nameCell.innerHTML = name + '<div class="player-team">' + team.name + '</div>';
-      tr.appendChild(nameCell);
-      tr.appendChild(cell(team.name));
-      tr.appendChild(cell(score(player.round), 'score ' + scoreClass(player.round)));
-      tr.appendChild(cell(player.holesLeft ?? '--'));
-      tr.appendChild(cell(player.eagles ?? '--'));
-      tr.appendChild(cell(player.holesInOne ?? '--'));
-      const status = document.createElement('td');
-      status.className = 'hide-mobile';
-      status.innerHTML = statusPill(player);
-      tr.appendChild(status);
-      body.appendChild(tr);
-    }
+    for (const player of team.players || []) rows.push({ team: team.name, ...player });
+  }
+
+  const sort = state.sort.players;
+  rows.sort((a, b) => compareRows(a, b, sort.key, sort.dir, {
+    player: row => row.nameDisplay || row.name || row.wantedName || '',
+    team: row => row.team,
+    round: row => row.round,
+    holesLeft: row => row.holesLeft,
+    eagles: row => row.eagles,
+    hio: row => row.holesInOne,
+    status: row => row.inactive ? 1 : 0,
+  }));
+
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr>' +
+    '<th>' + sortButton('players', 'player', 'Player') + '</th>' +
+    '<th>' + sortButton('players', 'team', 'Team') + '</th>' +
+    '<th>' + sortButton('players', 'round', 'Today') + '</th>' +
+    '<th>' + sortButton('players', 'holesLeft', 'HL') + '</th>' +
+    '<th>' + sortButton('players', 'eagles', 'E') + '</th>' +
+    '<th>' + sortButton('players', 'hio', 'HIO') + '</th>' +
+    '<th class="hide-mobile">' + sortButton('players', 'status', 'Status') + '</th>' +
+    '</tr></thead>';
+  const body = document.createElement('tbody');
+  for (const player of rows) {
+    const tr = document.createElement('tr');
+    const name = player.nameDisplay || player.name || player.wantedName || '--';
+    const nameCell = cell(name);
+    nameCell.innerHTML = name + '<div class="player-team">' + player.team + '</div>';
+    tr.appendChild(nameCell);
+    tr.appendChild(cell(player.team));
+    tr.appendChild(cell(score(player.round), 'score ' + scoreClass(player.round)));
+    tr.appendChild(cell(player.holesLeft ?? '--'));
+    tr.appendChild(cell(player.eagles ?? '--'));
+    tr.appendChild(cell(player.holesInOne ?? '--'));
+    const status = document.createElement('td');
+    status.className = 'hide-mobile';
+    status.innerHTML = statusPill(player);
+    tr.appendChild(status);
+    body.appendChild(tr);
   }
   table.appendChild(body);
   els.players.innerHTML = '';
   els.players.appendChild(table);
+  wireSort(els.players, 'players', () => renderPlayers(contest));
 }
 
 function renderAggregate(contest) {
   const totals = contest.aggregate?.totals || {};
-  const rows = Object.entries(totals).map(([team, t]) => {
-    const net = t.finalNet ?? t.totalNet ?? ((t.dailyNet || 0) + (t.madeCutBonusNet || 0));
-    return { team, ...t, net };
-  }).sort((a, b) => b.net - a.net || a.team.localeCompare(b.team));
+  const sort = state.sort.aggregate;
+  const rows = Object.entries(totals).map(([team, t]) => ({ team, ...t, net: totalNet(t) }))
+    .sort((a, b) => compareRows(a, b, sort.key, sort.dir, {
+      team: row => row.team,
+      place: row => row.placePayout,
+      eagles: row => row.eagleNet,
+      hio: row => row.hioNet,
+      cut: row => row.madeCutBonusNet,
+      champ: row => row.championNet,
+      net: row => row.net,
+    }));
+
   const table = document.createElement('table');
-  table.innerHTML = '<thead><tr><th>Team</th><th>Place</th><th>Eagles</th><th>HIO</th><th>Cut</th><th>Champ</th><th>Net</th></tr></thead>';
+  table.innerHTML = '<thead><tr>' +
+    '<th>' + sortButton('aggregate', 'team', 'Team') + '</th>' +
+    '<th>' + sortButton('aggregate', 'place', 'Place') + '</th>' +
+    '<th>' + sortButton('aggregate', 'eagles', 'Eagles') + '</th>' +
+    '<th>' + sortButton('aggregate', 'hio', 'HIO') + '</th>' +
+    '<th>' + sortButton('aggregate', 'cut', 'Cut') + '</th>' +
+    '<th>' + sortButton('aggregate', 'champ', 'Champ') + '</th>' +
+    '<th>' + sortButton('aggregate', 'net', 'Net') + '</th>' +
+    '</tr></thead>';
   const body = document.createElement('tbody');
   for (const row of rows) {
     const tr = document.createElement('tr');
@@ -154,18 +269,128 @@ function renderAggregate(contest) {
   table.appendChild(body);
   els.aggregate.innerHTML = '';
   els.aggregate.appendChild(table);
+  wireSort(els.aggregate, 'aggregate', () => renderAggregate(contest));
+}
+
+function emptySections() {
+  els.summary.innerHTML = '';
+  els.players.innerHTML = '';
+  els.aggregate.innerHTML = '';
 }
 
 async function loadContest() {
   if (!state.current) return;
+  if (state.current.slug === LIFETIME_VALUE) return loadLifetime();
+
   els.error.textContent = '';
-  const contest = await fetchJson('/api/contest?dates=' + encodeURIComponent(state.current.dates) + '&slug=' + encodeURIComponent(state.current.slug));
+  els.meta.textContent = 'Loading ' + state.current.name + '...';
+  emptySections();
+
+  const contest = await fetchJson('/data/contest?dates=' + encodeURIComponent(state.current.dates) + '&slug=' + encodeURIComponent(state.current.slug));
   const active = contest.event?.activeRound ?? '--';
   const now = new Date();
-  els.meta.textContent = (contest.contest?.name || state.current.name) + ' · R' + active + ' · refreshed ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  els.meta.innerHTML = (contest.contest?.name || state.current.name) + ' · R' + active + ' · refreshed ' +
+    now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' ' + renderCutLine(contest.event?.cutLine);
   renderSummary(contest);
   renderPlayers(contest);
   renderAggregate(contest);
+}
+
+function addLifetimeTotals(target, source) {
+  target.placePayout += source.placePayout || 0;
+  target.eagleNet += source.eagleNet || 0;
+  target.hioNet += source.hioNet || 0;
+  target.madeCutBonusNet += source.madeCutBonusNet || 0;
+  target.championNet += source.championNet || 0;
+  target.net += source.finalNet ?? source.totalNet ?? ((source.dailyNet || 0) + (source.madeCutBonusNet || 0));
+  target.events += 1;
+}
+
+async function loadLifetime() {
+  els.error.textContent = '';
+  els.meta.textContent = 'Loading lifetime totals...';
+  emptySections();
+
+  const totals = new Map();
+  const failures = [];
+  for (const contest of state.contests) {
+    try {
+      const data = await fetchJson('/data/contest?dates=' + encodeURIComponent(contest.dates) + '&slug=' + encodeURIComponent(contest.slug));
+      for (const [team, t] of Object.entries(data.aggregate?.totals || {})) {
+        if (!totals.has(team)) {
+          totals.set(team, { team, placePayout: 0, eagleNet: 0, hioNet: 0, madeCutBonusNet: 0, championNet: 0, net: 0, events: 0 });
+        }
+        addLifetimeTotals(totals.get(team), t);
+      }
+    } catch (err) {
+      failures.push(contest.name + ': ' + String(err.message || err));
+    }
+  }
+
+  const now = new Date();
+  els.meta.textContent = 'Lifetime · ' + totals.size + ' teams · refreshed ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (failures.length) els.error.textContent = 'Some events could not load: ' + failures.slice(0, 3).join('; ');
+  renderLifetime([...totals.values()]);
+}
+
+function renderLifetime(rows) {
+  const sort = state.sort.lifetime;
+  rows.sort((a, b) => compareRows(a, b, sort.key, sort.dir, {
+    team: row => row.team,
+    events: row => row.events,
+    place: row => row.placePayout,
+    eagles: row => row.eagleNet,
+    hio: row => row.hioNet,
+    cut: row => row.madeCutBonusNet,
+    champ: row => row.championNet,
+    net: row => row.net,
+  }));
+
+  els.summary.innerHTML = '';
+  rows.forEach((team, idx) => {
+    const div = document.createElement('article');
+    div.className = 'team';
+    div.innerHTML = '<div class="rank">#' + (idx + 1) + '</div>' +
+      '<h2>' + team.team + '</h2>' +
+      '<div class="big money ' + moneyClass(team.net) + '">' + money(team.net) + '</div>' +
+      '<div class="smallgrid">' +
+        '<div>Events ' + team.events + '</div>' +
+        '<div>Place ' + money(team.placePayout) + '</div>' +
+        '<div>E ' + money(team.eagleNet) + '</div>' +
+        '<div>HIO ' + money(team.hioNet) + '</div>' +
+      '</div>';
+    els.summary.appendChild(div);
+  });
+
+  els.players.innerHTML = '';
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr>' +
+    '<th>' + sortButton('lifetime', 'team', 'Team') + '</th>' +
+    '<th>' + sortButton('lifetime', 'events', 'Events') + '</th>' +
+    '<th>' + sortButton('lifetime', 'place', 'Place') + '</th>' +
+    '<th>' + sortButton('lifetime', 'eagles', 'Eagles') + '</th>' +
+    '<th>' + sortButton('lifetime', 'hio', 'HIO') + '</th>' +
+    '<th>' + sortButton('lifetime', 'cut', 'Cut') + '</th>' +
+    '<th>' + sortButton('lifetime', 'champ', 'Champ') + '</th>' +
+    '<th>' + sortButton('lifetime', 'net', 'Net') + '</th>' +
+    '</tr></thead>';
+  const body = document.createElement('tbody');
+  for (const row of rows) {
+    const tr = document.createElement('tr');
+    tr.appendChild(cell(row.team));
+    tr.appendChild(cell(row.events));
+    tr.appendChild(cell(money(row.placePayout)));
+    tr.appendChild(cell(money(row.eagleNet)));
+    tr.appendChild(cell(money(row.hioNet)));
+    tr.appendChild(cell(money(row.madeCutBonusNet)));
+    tr.appendChild(cell(money(row.championNet)));
+    tr.appendChild(cell(money(row.net), 'money ' + moneyClass(row.net)));
+    body.appendChild(tr);
+  }
+  table.appendChild(body);
+  els.aggregate.innerHTML = '';
+  els.aggregate.appendChild(table);
+  wireSort(els.aggregate, 'lifetime', () => renderLifetime(rows));
 }
 
 async function boot() {
@@ -173,7 +398,10 @@ async function boot() {
     await loadContests();
     await loadContest();
     clearInterval(state.timer);
-    state.timer = setInterval(() => loadContest().catch(err => { els.error.textContent = String(err.message || err); }), 60 * 1000);
+    state.timer = setInterval(() => {
+      if (state.current?.slug === LIFETIME_VALUE) return;
+      loadContest().catch(err => { els.error.textContent = String(err.message || err); });
+    }, 60 * 1000);
   } catch (err) {
     els.error.textContent = String(err.message || err);
     els.meta.textContent = 'Could not load dashboard';
@@ -182,7 +410,9 @@ async function boot() {
 
 els.refresh.addEventListener('click', () => loadContest().catch(err => { els.error.textContent = String(err.message || err); }));
 els.select.addEventListener('change', () => {
-  state.current = state.contests.find(c => c.slug === els.select.value) || state.current;
+  state.current = els.select.value === LIFETIME_VALUE
+    ? { slug: LIFETIME_VALUE, name: 'Lifetime' }
+    : state.contests.find(c => c.slug === els.select.value) || state.current;
   const url = new URL(location.href);
   url.searchParams.set('slug', state.current.slug);
   history.replaceState(null, '', url);

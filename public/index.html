@@ -21,6 +21,7 @@
       .rank { color: var(--muted); font-size: 12px; }
       .team h2 { font-size: 17px; margin: 2px 0 8px; }
       .big { font-size: 24px; font-weight: 750; }
+      .cutline { display:inline-block; margin-top: 6px; color: var(--gold); font-size: 13px; font-weight: 700; }
       .money.pos, .score.neg { color: var(--good); }
       .money.neg, .score.pos { color: var(--bad); }
       .smallgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; color: var(--muted); font-size: 12px; margin-top: 6px; }
@@ -29,6 +30,10 @@
       table { border-collapse: collapse; width: 100%; background: white; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
       th, td { border-bottom: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; }
       th { background: var(--soft); color: #344037; font-size: 12px; text-transform: uppercase; font-weight: 700; }
+      th button { border: 0; padding: 0; background: transparent; color: inherit; text-transform: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; }
+      th button:after { content: "↕"; margin-left: 4px; color: var(--muted); font-size: 10px; }
+      th button[data-active="asc"]:after { content: "↑"; color: var(--green); }
+      th button[data-active="desc"]:after { content: "↓"; color: var(--green); }
       tr:last-child td { border-bottom: 0; }
       .player-team { color: var(--muted); font-size: 12px; }
       .pill { display:inline-block; border-radius:999px; padding:2px 7px; font-size:12px; background:var(--soft); color:var(--muted); }
