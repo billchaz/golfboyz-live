@@ -254,6 +254,10 @@ async function loadContestConfig(slug) {
   return JSON.parse(raw);
 }
 
+function loadArchivedContests() {
+  return JSON.parse(process.env.GOLFBOYZ_HISTORY_JSON || '{}');
+}
+
 async function listContestConfigs() {
   const dir = new URL('../data/', import.meta.url);
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -278,8 +282,11 @@ async function listContestConfigs() {
       // Ignore malformed scratch configs.
     }
   }
-  configs.sort((a, b) => (b.dates.localeCompare(a.dates) || a.name.localeCompare(b.name)));
-  return configs;
+  const bySlug = new Map(configs.map(contest => [contest.slug, contest]));
+  for (const entry of Object.values(loadArchivedContests())) {
+    bySlug.set(entry.metadata.slug, entry.metadata);
+  }
+  return [...bySlug.values()].sort((a, b) => b.dates.localeCompare(a.dates) || a.name.localeCompare(b.name));
 }
 
 async function contestsHandler(_req, res) {
@@ -405,6 +412,13 @@ async function contestHandler(req, res) {
     const slug = req.query.slug;
     if (!dates) return res.status(400).json({ error: 'Missing required query param: dates=YYYYMMDD' });
     if (!slug) return res.status(400).json({ error: 'Missing required query param: slug (e.g. cognizant-classic)' });
+
+    const archive = loadArchivedContests();
+    if (Object.hasOwn(archive, slug)) {
+      const entry = archive[slug];
+      if (dates !== entry.metadata.dates) return res.status(400).json({ error: 'Date does not match archived contest.' });
+      return res.json(entry.result);
+    }
 
     const cfg = await loadContestConfig(slug);
 
