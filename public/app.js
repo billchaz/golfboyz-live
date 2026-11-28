@@ -1,4 +1,11 @@
 const LIFETIME_VALUE = '__lifetime__';
+const LIFETIME_TEAM_NAMES = new Map([
+  ['doug', 'Doug'], ['douglas', 'Doug'],
+  ['greg', 'Greg'], ['gregory', 'Greg'],
+  ['dave', 'Dave'], ['david', 'Dave'], ['david hunt', 'Dave'],
+  ['phil', 'Phil'], ['philip', 'Phil'],
+  ['mark', 'Mark'], ['scott', 'Scott'],
+]);
 
 const state = {
   contests: [],
@@ -303,7 +310,6 @@ function addLifetimeTotals(target, source) {
   target.madeCutBonusNet += source.madeCutBonusNet || 0;
   target.championNet += source.championNet || 0;
   target.net += source.finalNet ?? source.totalNet ?? ((source.dailyNet || 0) + (source.madeCutBonusNet || 0));
-  target.events += 1;
 }
 
 async function loadLifetime() {
@@ -316,12 +322,17 @@ async function loadLifetime() {
   for (const contest of state.contests) {
     try {
       const data = await fetchJson('/data/contest?dates=' + encodeURIComponent(contest.dates) + '&slug=' + encodeURIComponent(contest.slug));
-      for (const [team, t] of Object.entries(data.aggregate?.totals || {})) {
+      const eventTeams = new Set();
+      for (const [name, t] of Object.entries(data.aggregate?.totals || {})) {
+        const trimmed = name.trim();
+        const team = LIFETIME_TEAM_NAMES.get(trimmed.toLowerCase().replace(/\s+/g, ' ')) ?? trimmed;
         if (!totals.has(team)) {
           totals.set(team, { team, placePayout: 0, eagleNet: 0, hioNet: 0, madeCutBonusNet: 0, championNet: 0, net: 0, events: 0 });
         }
         addLifetimeTotals(totals.get(team), t);
+        eventTeams.add(team);
       }
+      for (const team of eventTeams) totals.get(team).events += 1;
     } catch (err) {
       failures.push(contest.name + ': ' + String(err.message || err));
     }
