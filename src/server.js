@@ -1,13 +1,15 @@
 import express from 'express';
+import { installAccessGate } from './access.js';
 
 const app = express();
 const PORT = process.env.PORT || 5177;
 
-app.use(express.static(new URL('../public', import.meta.url).pathname));
-
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'golfboyz-live' });
 });
+
+installAccessGate(app);
+app.use(express.static(new URL('../public', import.meta.url).pathname));
 
 function parseRoundRelativeToPar(displayValue) {
   if (displayValue == null) return null;
